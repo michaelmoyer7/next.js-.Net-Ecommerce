@@ -140,9 +140,6 @@ namespace server.Migrations
                     b.Property<int?>("ProductId")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int?>("ProductVariantId")
-                        .HasColumnType("INTEGER");
-
                     b.Property<string>("alt")
                         .IsRequired()
                         .HasColumnType("TEXT");
@@ -154,8 +151,6 @@ namespace server.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("ProductId");
-
-                    b.HasIndex("ProductVariantId");
 
                     b.ToTable("ProductImages");
                 });
@@ -171,6 +166,9 @@ namespace server.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<int>("ProductId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Quantity")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Value")
@@ -254,6 +252,9 @@ namespace server.Migrations
                     b.Property<int>("CategoryId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("Color")
+                        .HasColumnType("TEXT");
+
                     b.Property<decimal>("CurrentPrice")
                         .HasColumnType("TEXT");
 
@@ -268,14 +269,14 @@ namespace server.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("Quantity")
-                        .HasColumnType("INTEGER");
-
                     b.Property<string>("Slug")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<int>("SubcategoryId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("TotalQuantity")
                         .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
@@ -398,13 +399,7 @@ namespace server.Migrations
                         .WithMany("Images")
                         .HasForeignKey("ProductId");
 
-                    b.HasOne("ProductVariant", "ProductVariant")
-                        .WithMany("Images")
-                        .HasForeignKey("ProductVariantId");
-
                     b.Navigation("Product");
-
-                    b.Navigation("ProductVariant");
                 });
 
             modelBuilder.Entity("ProductVariant", b =>
@@ -470,11 +465,6 @@ namespace server.Migrations
             modelBuilder.Entity("Order", b =>
                 {
                     b.Navigation("OrderItems");
-                });
-
-            modelBuilder.Entity("ProductVariant", b =>
-                {
-                    b.Navigation("Images");
                 });
 
             modelBuilder.Entity("server.Models.Category", b =>

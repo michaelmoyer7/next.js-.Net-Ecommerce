@@ -258,6 +258,9 @@ namespace server.Migrations
                     b.Property<decimal>("CurrentPrice")
                         .HasColumnType("TEXT");
 
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Desc")
                         .IsRequired()
                         .HasColumnType("TEXT");

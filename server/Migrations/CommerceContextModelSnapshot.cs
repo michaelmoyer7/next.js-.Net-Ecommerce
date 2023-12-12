@@ -15,7 +15,7 @@ namespace server.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "7.0.12");
+            modelBuilder.HasAnnotation("ProductVersion", "8.0.0");
 
             modelBuilder.Entity("Address", b =>
                 {
@@ -23,15 +23,26 @@ namespace server.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("AddressLine")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("AddressLineSecond")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("City")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("ContactNumber")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("Details")
+                    b.Property<string>("Country")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("Title")
+                    b.Property<string>("FullName")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
@@ -177,19 +188,15 @@ namespace server.Migrations
 
             modelBuilder.Entity("Order", b =>
                 {
-                    b.Property<int>("OrderID")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("DeliveryAddress")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("DeliveryContact")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                    b.Property<int>("AddressID")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("DeliveryInvoice")
+                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<string>("DeliveryTrace")
@@ -203,14 +210,15 @@ namespace server.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<string>("OrderTotal")
-                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<string>("UserID")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.HasKey("OrderID");
+                    b.HasKey("Id");
+
+                    b.HasIndex("AddressID");
 
                     b.HasIndex("UserID");
 
@@ -596,11 +604,19 @@ namespace server.Migrations
 
             modelBuilder.Entity("Order", b =>
                 {
+                    b.HasOne("Address", "Address")
+                        .WithMany()
+                        .HasForeignKey("AddressID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("User", "User")
                         .WithMany()
                         .HasForeignKey("UserID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Address");
 
                     b.Navigation("User");
                 });
